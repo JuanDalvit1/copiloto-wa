@@ -1,0 +1,6 @@
+node_modules/
+extension/dist/
+.env*
+*.log
+*.zip
+*.rar

@@ -1,0 +1,22 @@
+{
+  "name": "copiloto-wa",
+  "version": "0.1.0",
+  "description": "Chrome extension for WhatsApp Web: local voice-note transcription and AI with your own Anthropic key",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [],
+  "author": "Juan Dalvit",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@wppconnect/wa-js": "^4.8.6"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

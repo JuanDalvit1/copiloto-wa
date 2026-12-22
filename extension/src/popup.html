@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Copiloto WA</title>
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="popup">
+    <header class="top">
+      <img src="icons/48.png" alt="" width="28" height="28" />
+      <h1>Copiloto WA</h1>
+      <button type="button" id="openWa" class="ghost small">Abrir WhatsApp</button>
+    </header>
+    <ul id="status" class="status" aria-live="polite">
+      <li>Carregando…</li>
+    </ul>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Claude (API da Anthropic)</legend>
+        <label for="apiKey">Chave da API</label>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" />
+        <p class="hint">Fica só neste navegador. Uso cobrado na sua conta da Anthropic.</p>
+        <div class="row">
+          <button type="button" id="testKey" class="ghost small">Testar chave</button>
+          <span id="testKeyStatus" role="status" class="muted"></span>
+        </div>
+        <label for="model">Modelo</label>
+        <select id="model"></select>
+        <label for="effort">Esforço de raciocínio</label>
+        <select id="effort">
+          <option value="low">Baixo (rápido, mais barato)</option>
+          <option value="medium">Médio</option>
+          <option value="high">Alto</option>
+        </select>
+        <label for="translateTarget">Traduzir para</label>
+        <select id="translateTarget"></select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Transcrição local (offline)</legend>
+        <label for="asrModel">Modelo de voz</label>
+        <select id="asrModel"></select>
+        <label for="asrLanguage">Idioma dos áudios</label>
+        <select id="asrLanguage"></select>
+        <label class="check"><input id="autoTranscribe" type="checkbox" /> Transcrever sozinho os áudios recebidos</label>
+        <div class="row">
+          <span id="asrStatus" role="status" class="muted">Verificando modelo…</span>
+          <button type="button" id="asrRetry" class="ghost small" hidden>Tentar de novo</button>
+        </div>
+        <progress id="asrBar" max="100" value="0" hidden></progress>
+      </fieldset>
+
+      <fieldset>
+        <legend>MCP local (Claude Desktop / Code)</legend>
+        <label class="check"><input id="mcpEnabled" type="checkbox" /> Conectar ao servidor MCP local</label>
+        <label for="mcpPort">Porta</label>
+        <input id="mcpPort" type="number" min="1024" max="65535" />
+        <label for="mcpToken">Token do servidor</label>
+        <input id="mcpToken" type="password" autocomplete="off" spellcheck="false" placeholder="token que o servidor mostra" />
+        <label class="check"><input id="mcpAllowSend" type="checkbox" /> Permitir que o Claude envie e agende mensagens</label>
+        <p class="hint">Desligado, o Claude só lê conversas e escreve rascunhos.</p>
+        <div class="row">
+          <button type="button" id="mcpReconnect" class="ghost small">Reconectar</button>
+          <span id="mcpStatus" role="status" class="muted"></span>
+        </div>
+      </fieldset>
+      <p id="saveStatus" role="status" class="hint">As mudanças salvam sozinhas.</p>
+    </form>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

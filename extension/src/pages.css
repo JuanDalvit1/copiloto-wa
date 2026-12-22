@@ -1,0 +1,40 @@
+:root {
+  --bg: #ffffff; --fg: #111b21; --muted: #54656f; --border: #d1d7db; --surface: #f0f2f5;
+  --primary: #00704a; --primary-fg: #ffffff; --ok: #00704a; --warn: #9a6700; --focus: #1d6ef5;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111b21; --fg: #e9edef; --muted: #aebac1; --border: #2a3942; --surface: #202c33;
+    --primary: #25d366; --primary-fg: #0b141a; --ok: #25d366; --warn: #f2c94c; --focus: #7fb0ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.page { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 16px; margin: 18px 0; display: flex; flex-direction: column; gap: 6px; }
+legend { font-weight: 600; padding: 0 6px; }
+label { font-weight: 500; margin-top: 6px; }
+label.check { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+input[type=text], input[type=password], input[type=number], select {
+  background: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; width: 100%;
+}
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+button { border: 1px solid var(--primary); background: var(--primary); color: var(--primary-fg); border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+button.ghost { background: transparent; color: var(--fg); border-color: var(--border); }
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+progress { width: 100%; }
+body.popup { width: 380px; padding: 12px 14px 14px; }
+body.popup h1 { font-size: 16px; margin: 0; flex: 1; }
+body.popup fieldset { margin: 12px 0; padding: 10px 12px 12px; }
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+button.small { padding: 5px 10px; font-size: 13px; }
+select { cursor: pointer; }
+.status { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 4px; }
+.status .ok { color: var(--ok); }
+.status .warn { color: var(--warn); }

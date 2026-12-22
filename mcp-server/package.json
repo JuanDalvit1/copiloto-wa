@@ -1,0 +1,22 @@
+{
+  "name": "copiloto-wa-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server for the Copiloto WA extension",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [],
+  "author": "Juan Dalvit",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "bin": {
+    "copiloto-wa-mcp": "index.js"
+  }
+}
